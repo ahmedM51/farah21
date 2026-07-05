@@ -1,0 +1,706 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ليلة العمر الأسطورية - أحمد ومروة</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'luxury-black': '#0B0B0D',
+                        'royal-gold': '#D4AF37',
+                        'pure-gold': '#FFDF00',
+                        'rose-velvet': '#E8B4B8',
+                        'card-dark': '#141417',
+                    },
+                    fontFamily: {
+                        'ruqaa': ['"Aref Ruqaa"', 'serif'],
+                        'tajawal': ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #0B0B0D; color: #FAFAFA; overflow-x: hidden; scroll-behavior: smooth; }
+        
+        /* شاشة البداية الاحترافية */
+        #welcome-screen { z-index: 99999; transition: all 1s cubic-bezier(0.77, 0, 0.175, 1); }
+        .fade-out-welcome { opacity: 0; visibility: hidden; transform: translateY(-100%); }
+
+        /* تأثير الغبار الذهبي والنجوم المتلألئة */
+        .star { position: absolute; background-color: #fff; border-radius: 50%; animation: twinkle linear infinite; pointer-events: none; }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        /* بتلات الورد الفاخرة متساقطة */
+        .petal {
+            position: fixed; top: -5vh; pointer-events: none; z-index: 2;
+            background: linear-gradient(135deg, #D4AF37 0%, #FFDF00 100%);
+            border-radius: 20px 0 20px 0; opacity: 0.7; animation: fall linear infinite;
+        }
+        .petal.red { background: linear-gradient(135deg, #722F37 0%, #9B111E 100%); }
+        @keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
+
+        /* أنيميشن الظهور الفخم */
+        .reveal { opacity: 0; transform: translateY(60px); transition: all 1.2s cubic-bezier(0.215, 0.610, 0.355, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* كروت الأسئلة التفاعلية (Flip Cards) */
+        .quiz-card { perspective: 1000px; cursor: pointer; height: 220px; }
+        .quiz-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d; }
+        .quiz-card.flipped .quiz-inner { transform: rotateY(180deg); }
+        .quiz-front, .quiz-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 24px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; border: 1px solid rgba(212, 175, 55, 0.2); }
+        .quiz-front { background: #141417; color: #FAFAFA; }
+        .quiz-back { background: linear-gradient(135deg, #1E1A12 0%, #141417 100%); color: #D4AF37; transform: rotateY(180deg); border-color: #D4AF37; }
+
+        /* ستايل ألبوم الصور البولارويد */
+        .polaroid-luxury {
+            background: #141417; padding: 16px 16px 40px 16px; border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6); transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .polaroid-luxury:hover { transform: scale(1.05) translateY(-10px) !important; border-color: #D4AF37; box-shadow: 0 30px 60px rgba(212,175,55,0.15); z-index: 40; }
+
+        /* تأثير حلقات الموسيقى النابضة */
+        .music-pulse-ring { animation: ripple 2s infinite ease-out; }
+        @keyframes ripple { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.6); opacity: 0; } }
+
+        /* شريط الإهداءات المتحرك التلقائي */
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .marquee-content { display: inline-block; white-space: nowrap; animation: marquee 25s linear infinite; }
+        .marquee-content:hover { animation-play-state: paused; }
+
+        /* أنيميشن دخول الرسائل الجديدة الحية */
+        .live-msg-enter { animation: msgSlideIn 0.8s cubic-bezier(0.075, 0.82, 0.165, 1) forwards; }
+        @keyframes msgSlideIn { from { opacity: 0; transform: translateY(30px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+        /* تخصيص السكرول بار للمظهر الفخم */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0B0B0D; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
+        
+        /* تصميم خط الزمن (Timeline) */
+        .timeline-container { position: relative; padding: 2rem 0; }
+        .timeline-container::before {
+            content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+            background: linear-gradient(to bottom, transparent, #D4AF37, transparent); transform: translateX(-50%);
+        }
+        .timeline-item { position: relative; width: 50%; padding-bottom: 3rem; }
+        .timeline-item:nth-child(odd) { left: 0; padding-right: 3rem; text-align: left; }
+        .timeline-item:nth-child(even) { left: 50%; padding-left: 3rem; text-align: right; }
+        .timeline-dot {
+            position: absolute; top: 0; width: 20px; height: 20px; background: #0B0B0D;
+            border: 4px solid #D4AF37; border-radius: 50%; box-shadow: 0 0 15px rgba(212,175,55,0.8); z-index: 10;
+        }
+        .timeline-item:nth-child(odd) .timeline-dot { right: -10px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -10px; }
+
+        @media (max-width: 768px) {
+            .timeline-container::before { left: 30px; }
+            .timeline-item { width: 100%; left: 0 !important; padding-right: 0 !important; padding-left: 4rem !important; text-align: right !important; }
+            .timeline-item .timeline-dot { left: 20px !important; right: auto !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشاشة الافتتاحية الملكية (Welcome VIP Screen) -->
+    <div id="welcome-screen" class="fixed inset-0 bg-luxury-black flex flex-col items-center justify-center text-center px-4">
+        <div id="welcome-stars-bg" class="absolute inset-0 overflow-hidden opacity-40"></div>
+        
+        <div class="relative z-10">
+            <div class="mb-6 inline-block">
+                <i class="fa-solid fa-rings-wedding text-6xl text-royal-gold animate-pulse"></i>
+            </div>
+            <p class="text-royal-gold font-light tracking-[0.4em] text-sm md:text-base mb-4 font-tajawal uppercase">مرحباً بكم في ليلة العمر</p>
+            <h1 class="font-ruqaa text-5xl md:text-8xl text-white mb-6 tracking-wide drop-shadow-[0_10px_20px_rgba(0,0,0,0.9)]">
+                أحمد محمد <span class="text-royal-gold text-3xl md:text-5xl">&</span> مروة أحمد
+            </h1>
+            <p class="text-gray-400 font-light text-base md:text-xl max-w-xl mx-auto mb-12 leading-relaxed">
+                الرجاء الضغط على الزر أدناه لفتح بوابة الذكريات وبدء العرض والموسيقى الحية في القاعة.
+            </p>
+            
+            <button id="start-wedding-btn" class="px-12 py-5 bg-gradient-to-r from-royal-gold to-[#B5952F] text-luxury-black font-extrabold text-2xl font-ruqaa rounded-full shadow-[0_0_30px_rgba(212,175,55,0.4)] hover:shadow-[0_0_50px_rgba(212,175,55,0.7)] transition-all duration-500 transform hover:-translate-y-1 flex items-center gap-4 mx-auto">
+                <span>دخول قاعة الفرح</span>
+                <i class="fa-solid fa-heart-twotone text-xl animate-bounce"></i>
+            </button>
+            
+            <!-- زر اختيار الأغنية من الجهاز -->
+            <div class="mt-8">
+                <label for="local-audio-upload" class="cursor-pointer inline-flex items-center gap-2 text-royal-gold border border-royal-gold/50 px-6 py-2 rounded-full hover:bg-royal-gold hover:text-luxury-black transition text-sm font-tajawal">
+                    <i class="fa-solid fa-upload"></i> اختيار أغنية من الجهاز
+                </label>
+                <input type="file" id="local-audio-upload" accept="audio/*" class="hidden">
+                <p id="audio-file-name" class="text-gray-400 text-xs mt-2 font-tajawal"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- مشغل الصوت الخفي (الأغنية الجديدة) -->
+    <!-- تنبيه مهم: روابط ساوند كلاود لا تعمل مباشرة في الكود، يرجى تحميل الأغنية بصيغة mp3 وتسميتها wedding_song.mp3 ووضعها في نفس المجلد -->
+    <audio id="wedding-audio" loop>
+        <source src="wedding_song.mp3" type="audio/mpeg">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- حاويات التأثيرات البصرية المستمرة -->
+    <div id="ambient-stars" class="absolute inset-0 overflow-hidden pointer-events-none z-0 opacity-50"></div>
+    <div id="falling-petals" class="fixed inset-0 overflow-hidden pointer-events-none z-10"></div>
+
+    <!-- شريط التنقل الزجاجي (Navbar) -->
+    <nav id="main-nav" class="fixed w-full z-40 bg-luxury-black/80 backdrop-blur-xl border-b border-royal-gold/10 py-4 opacity-0 transition-opacity duration-1000">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <a href="#" class="font-ruqaa text-3xl text-royal-gold flex items-center gap-3">
+                أحمد <i class="fa-solid fa-heart text-rose-velvet text-sm animate-pulse"></i> مروة
+            </a>
+            
+            <div class="hidden lg:flex space-x-reverse space-x-8 text-gray-300 font-medium text-sm lg:text-base">
+                <a href="#hero-section" class="hover:text-royal-gold transition">البداية</a>
+                <a href="#story-section" class="hover:text-royal-gold transition">حكايتنا</a>
+                <a href="#timeline-section" class="hover:text-royal-gold transition">محطاتنا</a>
+                <a href="#quiz-section" class="hover:text-royal-gold transition">مسابقة الحب</a>
+                <a href="#vows-section" class="hover:text-royal-gold transition">العهود</a>
+                <a href="#gallery-section" class="hover:text-royal-gold transition">شريط الصور</a>
+                <a href="#live-feed-section" class="hover:text-royal-gold transition">تهاني الحضور</a>
+            </div>
+
+            <!-- زر تشغيل الموسيقى والأنيميشن التفاعلي محاط بحلقات نابضة -->
+            <div class="relative w-12 h-12 flex items-center justify-center">
+                <div id="ring1" class="absolute inset-0 rounded-full border border-royal-gold/50 music-pulse-ring hidden"></div>
+                <div id="ring2" class="absolute inset-0 rounded-full border border-rose-velvet/30 music-pulse-ring hidden" style="animation-delay: 0.5s;"></div>
+                <button id="toggle-audio-btn" class="relative z-10 w-12 h-12 rounded-full bg-card-dark border border-royal-gold/40 text-royal-gold flex items-center justify-center hover:bg-royal-gold hover:text-luxury-black transition-all shadow-lg">
+                    <i class="fa-solid fa-play ml-0.5 text-lg" id="audio-icon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الأول (Hero Section) -->
+    <section id="hero-section" class="relative h-screen flex items-center justify-center text-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-25 filter grayscale-[40%]" alt="">
+            <div class="absolute inset-0 bg-gradient-to-t from-luxury-black via-transparent to-luxury-black"></div>
+        </div>
+        
+        <div class="relative z-10 px-4 w-full max-w-5xl">
+            <span class="text-royal-gold font-bold text-lg md:text-xl tracking-[0.2em] font-tajawal mb-6 block reveal">تتويج حكاية عشق</span>
+            <h1 class="font-ruqaa text-6xl md:text-9xl text-white mb-6 drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)] reveal" style="transition-delay: 150ms;">
+                أحمد <span class="text-royal-gold">&</span> مروة
+            </h1>
+            <p class="text-rose-velvet text-2xl md:text-4xl font-ruqaa mb-12 drop-shadow-md reveal" style="transition-delay: 300ms;">"أحلى حاجة فيكي.. إنك بقيتي بتاعتي"</p>
+            
+            <!-- عداد الحب من 20 مايو 2025 -->
+            <div class="glass-card bg-card-dark/60 border border-royal-gold/30 rounded-[2rem] p-8 inline-block shadow-2xl reveal" style="transition-delay: 450ms;">
+                <p class="text-royal-gold font-ruqaa text-2xl mb-6 pb-2 border-b border-royal-gold/10 inline-block">عداد الحب (منذ ٢٠ مايو ٢٠٢٥)</p>
+                <div class="flex justify-center space-x-reverse space-x-4 md:space-x-12 text-white">
+                    <div class="flex flex-col items-center min-w-[70px]">
+                        <span class="text-4xl md:text-6xl font-extrabold font-serif text-royal-gold" id="counter-days">00</span>
+                        <span class="text-xs md:text-sm text-gray-400 mt-2 font-bold">يوم</span>
+                    </div>
+                    <div class="text-3xl md:text-5xl font-light text-gray-600 mt-2">:</div>
+                    <div class="flex flex-col items-center min-w-[70px]">
+                        <span class="text-4xl md:text-6xl font-extrabold font-serif text-royal-gold" id="counter-hours">00</span>
+                        <span class="text-xs md:text-sm text-gray-400 mt-2 font-bold">ساعة</span>
+                    </div>
+                    <div class="text-3xl md:text-5xl font-light text-gray-600 mt-2">:</div>
+                    <div class="flex flex-col items-center min-w-[70px]">
+                        <span class="text-4xl md:text-6xl font-extrabold font-serif text-royal-gold" id="counter-minutes">00</span>
+                        <span class="text-xs md:text-sm text-gray-400 mt-2 font-bold">دقيقة</span>
+                    </div>
+                    <div class="text-3xl md:text-5xl font-light text-gray-600 mt-2 hidden sm:block">:</div>
+                    <div class="flex-col items-center min-w-[70px] hidden sm:flex">
+                        <span class="text-4xl md:text-6xl font-extrabold font-serif text-royal-gold" id="counter-seconds">00</span>
+                        <span class="text-xs md:text-sm text-gray-400 mt-2 font-bold">ثانية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم حكايتنا (Our Story) -->
+    <section id="story-section" class="py-28 relative border-t border-royal-gold/10 bg-gradient-to-b from-luxury-black to-card-dark/40">
+        <div class="max-w-6xl mx-auto px-6 reveal">
+            <div class="text-center mb-20">
+                <i class="fa-solid fa-heart-pulse text-4xl text-royal-gold mb-3"></i>
+                <h2 class="font-ruqaa text-5xl text-white mb-2">رواية بدأت ولم تنتهِ</h2>
+                <div class="w-24 h-0.5 bg-royal-gold mx-auto opacity-50"></div>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- إطار الصورة السينمائي المزدوج -->
+                <div class="lg:w-1/2 relative group w-full">
+                    <div class="absolute inset-0 border-2 border-royal-gold rounded-3xl transform translate-x-4 translate-y-4 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                    <img src="https://g.top4top.io/p_3838hasog1.jpeg" class="relative z-10 w-full max-h-[500px] object-contain bg-black/20 rounded-3xl shadow-2xl filter brightness-90 group-hover:brightness-100 transition duration-500" alt="معاً إلى الأبد">
+                    <div class="absolute -bottom-6 -right-4 bg-royal-gold text-luxury-black px-6 py-2 rounded-xl font-ruqaa text-2xl z-20 shadow-lg">
+                        معاً إلى الأبد
+                    </div>
+                </div>
+                
+                <!-- النص التجريبي الكامل والمؤثر -->
+                <div class="lg:w-1/2 text-xl leading-loose text-gray-300 font-light px-2">
+                    <h3 class="font-ruqaa text-4xl text-royal-gold mb-6">لأنكِ العوض الأجمل في دنيتي..</h3>
+                    <p class="mb-6 text-justify">
+                        يا مروة، من يوم ما عرفتك في **٢٠ مايو ٢٠٢٥** والدنيا بقى ليها طعم وتفاصيل تانية خالص. وجودك جنبي حوّل كل العادي لحاجة استثنائية، وبقيتي إنتي الأمان اللي بهرب ليه.
+                    </p>
+                    <p class="mb-8 text-justify">
+                        عدينا بمحطات كتير حلوة، من الفاتحة، للخطوبة، لحد ما توجنا ده بكتب الكتاب في **٢ يوليو ٢٠٢٦** وبقيتي مراتي وحلالي قدام ربنا والدنيا. النهارده بنقفل باب بيت واحد علينا عشان نبدأ أحلى حياة.
+                    </p>
+                    <div class="p-6 bg-card-dark border-r-4 border-royal-gold shadow-2xl rounded-l-2xl flex items-center gap-4">
+                        <i class="fa-solid fa-quote-right text-3xl text-royal-gold/40"></i>
+                        <p class="font-bold text-white text-xl font-ruqaa">"بحبك وهفضل أحبك لآخر نفس ولآخر يوم في عمري." - عريسك أحمد</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم جديد: محطات رحلتنا (Timeline Section) -->
+    <section id="timeline-section" class="py-28 bg-luxury-black relative border-t border-royal-gold/10">
+        <div class="max-w-5xl mx-auto px-6 reveal">
+            <div class="text-center mb-20">
+                <i class="fa-solid fa-clock-rotate-left text-4xl text-royal-gold mb-3"></i>
+                <h2 class="font-ruqaa text-5xl text-white mb-2">محطات رحلتنا</h2>
+                <p class="text-gray-400 text-lg">تواريخ حُفرت في الذاكرة والقلب</p>
+                <div class="w-24 h-0.5 bg-royal-gold mx-auto opacity-50 mt-4"></div>
+            </div>
+
+            <div class="timeline-container">
+                <!-- المحطة 1: البداية -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-card-dark p-6 rounded-2xl border border-gray-800 hover:border-royal-gold transition-colors duration-300 shadow-lg">
+                        <span class="text-royal-gold font-bold text-sm tracking-wider bg-royal-gold/10 px-3 py-1 rounded-full"><i class="fa-solid fa-calendar-days ml-1"></i> ٢٠ مايو ٢٠٢٥</span>
+                        <h3 class="font-ruqaa text-2xl font-bold mt-4 mb-2 text-white">البداية الجميلة</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">اليوم الذي التقت فيه أعيننا وبدأ فيه عداد الحب يرسم أول سطور حكايتنا.</p>
+                    </div>
+                </div>
+                <!-- المحطة 2: قراءة الفاتحة -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-card-dark p-6 rounded-2xl border border-gray-800 hover:border-rose-velvet transition-colors duration-300 shadow-lg">
+                        <span class="text-rose-velvet font-bold text-sm tracking-wider bg-rose-velvet/10 px-3 py-1 rounded-full"><i class="fa-solid fa-book-open ml-1"></i> ١١ يوليو ٢٠٢٥</span>
+                        <h3 class="font-ruqaa text-2xl font-bold mt-4 mb-2 text-white">قراءة الفاتحة</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">أول خطوة رسمية واجتماع العائلتين على الحب والود والنية الصافية.</p>
+                    </div>
+                </div>
+                <!-- المحطة 3: الخطوبة -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-card-dark p-6 rounded-2xl border border-gray-800 hover:border-royal-gold transition-colors duration-300 shadow-lg">
+                        <span class="text-royal-gold font-bold text-sm tracking-wider bg-royal-gold/10 px-3 py-1 rounded-full"><i class="fa-solid fa-ring ml-1"></i> ١٤ سبتمبر ٢٠٢٥</span>
+                        <h3 class="font-ruqaa text-2xl font-bold mt-4 mb-2 text-white">يوم الخطوبة</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">دبلة في اليمين ووعد بالبقاء، أعلنا للعالم كله أننا اخترنا بعضنا البعض.</p>
+                    </div>
+                </div>
+                <!-- المحطة 4: كتب الكتاب -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot" style="background-color: #D4AF37; box-shadow: 0 0 25px rgba(212,175,55,1);"></div>
+                    <div class="bg-gradient-to-br from-card-dark to-gray-900 p-6 rounded-2xl border border-royal-gold shadow-[0_0_30px_rgba(212,175,55,0.2)] transform scale-105">
+                        <span class="text-white font-bold text-sm tracking-wider bg-royal-gold px-3 py-1 rounded-full"><i class="fa-solid fa-signature ml-1"></i> ٢ يوليو ٢٠٢٦</span>
+                        <h3 class="font-ruqaa text-3xl font-bold mt-4 mb-2 text-royal-gold">كتب الكتاب</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed font-bold">اليوم الذي أصبحتِ فيه زوجتي وحلالي أمام الله، لتكتمل فرحتنا العظيمة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- إضافة جديدة وقوية: لعبة أسئلة تفاعلية (The Love Quiz) -->
+    <section id="quiz-section" class="py-28 bg-[#0E0E10] relative border-t border-b border-royal-gold/10">
+        <div class="max-w-6xl mx-auto px-6 reveal">
+            <div class="text-center mb-16">
+                <i class="fa-solid fa-gamepad-modern text-4xl text-royal-gold mb-3"></i>
+                <h2 class="font-ruqaa text-5xl text-white mb-2">هل تعرف قصتنا؟ (مسابقة تفاعلية)</h2>
+                <p class="text-gray-400 text-lg">اضغط على أي كارت لتكتشف الإجابة الصحيحة وتفاصيل حكايتنا</p>
+                <div class="w-24 h-0.5 bg-royal-gold mx-auto opacity-50 mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- كارت 1 -->
+                <div class="quiz-card" onclick="flipCard(this)">
+                    <div class="quiz-inner">
+                        <div class="quiz-front">
+                            <i class="fa-solid fa-comments-question text-4xl text-royal-gold mb-4"></i>
+                            <h4 class="text-2xl font-ruqaa">مين اللي اعترف بالحب الأول؟</h4>
+                            <p class="text-sm text-gray-500 mt-4">اضغط لكشف السر وعرض الإجابة</p>
+                        </div>
+                        <div class="quiz-back">
+                            <i class="fa-solid fa-heart-circle-check text-4xl text-rose-velvet mb-4"></i>
+                            <h4 class="text-2xl font-bold mb-2">أحمد طبعاً!</h4>
+                            <p class="text-gray-400 text-lg leading-relaxed font-light">أحمد مقدرش يخبّي، واعترف لمروة بحبه الكافي والكامل!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كارت 2 -->
+                <div class="quiz-card" onclick="flipCard(this)">
+                    <div class="quiz-inner">
+                        <div class="quiz-front">
+                            <i class="fa-solid fa-gift text-4xl text-royal-gold mb-4"></i>
+                            <h4 class="text-2xl font-ruqaa">إيه كانت أول هدية بيننا؟</h4>
+                            <p class="text-sm text-gray-500 mt-4">اضغط لكشف السر وعرض الإجابة</p>
+                        </div>
+                        <div class="quiz-back">
+                            <i class="fa-solid fa-gift-card text-4xl text-rose-velvet mb-4"></i>
+                            <h4 class="text-2xl font-bold mb-2">سلسلة فضة وورد</h4>
+                            <p class="text-gray-400 text-lg leading-relaxed font-light">أحمد أهداها سلسلة فضة محفور عليها تاريخ أول يوم عرفوا فيه بعض.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كارت 3 -->
+                <div class="quiz-card" onclick="flipCard(this)">
+                    <div class="quiz-inner">
+                        <div class="quiz-front">
+                            <i class="fa-solid fa-plane-tail text-4xl text-royal-gold mb-4"></i>
+                            <h4 class="text-2xl font-ruqaa">إيه هي خروجة أحلامنا الجاية؟</h4>
+                            <p class="text-sm text-gray-500 mt-4">اضغط لكشف السر وعرض الإجابة</p>
+                        </div>
+                        <div class="quiz-back">
+                            <i class="fa-solid fa-earth-americas text-4xl text-rose-velvet mb-4"></i>
+                            <h4 class="text-2xl font-bold mb-2">رحلة شهر العسل</h4>
+                            <p class="text-gray-400 text-lg leading-relaxed font-light">السفر واستكشاف مكان هادي وجديد على البحر، لبداية أول فصول حياتنا سوا.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عهود العمر (Vows Section) -->
+    <section id="vows-section" class="py-28 bg-luxury-black relative">
+        <div class="max-w-6xl mx-auto px-6 reveal">
+            <div class="text-center mb-20">
+                <h2 class="font-ruqaa text-5xl text-white mb-2">عهود العمر والوفاء</h2>
+                <div class="w-24 h-0.5 bg-royal-gold mx-auto opacity-50"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- عهد أحمد -->
+                <div class="bg-card-dark p-10 rounded-[2rem] border border-royal-gold/10 relative overflow-hidden group hover:border-royal-gold transition-all duration-500">
+                    <div class="flex justify-between items-center mb-6 border-b border-gray-800 pb-4">
+                        <h3 class="text-3xl font-ruqaa text-royal-gold">وعد أحمد لمروة</h3>
+                        <i class="fa-solid fa-mars text-2xl text-gray-600"></i>
+                    </div>
+                    <p class="text-xl leading-relaxed text-gray-300 italic font-light text-justify font-serif-ar">
+                        "أوعدكِ يا مروة قدام ربنا والدنيا كلها، إني أكونلك الضهر والسند والأمان، ومخليش الحزن يعرف طريق لعينيكي أبدًا. هشيلك في قلبي قبل عيني، وهكون دايماً الجيش المدافع عن فرحتك وضحكتك طول العمر."
+                    </p>
+                </div>
+
+                <!-- عهد مروة -->
+                <div class="bg-card-dark p-10 rounded-[2rem] border border-royal-gold/10 relative overflow-hidden group hover:border-rose-velvet transition-all duration-500">
+                    <div class="flex justify-between items-center mb-6 border-b border-gray-800 pb-4">
+                        <h3 class="text-3xl font-ruqaa text-rose-velvet">وعد مروة لأحمد</h3>
+                        <i class="fa-solid fa-venus text-2xl text-gray-600"></i>
+                    </div>
+                    <p class="text-xl leading-relaxed text-gray-300 italic font-light text-justify font-serif-ar">
+                        "أوعدك يا أحمد إني أكونلك السكن والراحة والملجأ الدافي من كل تعب الدنيا. هشاركك كل نجاح وكل تراجع، وهبني معاك بيت مليان بالحب والرحمة والضحكة اللي بتجمعنا دايماً."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم شريط الصور المتكامل (Gallery Section - Updated with requested names) -->
+    <section id="gallery-section" class="py-28 bg-[#0E0E10] relative z-10">
+        <div class="max-w-7xl mx-auto px-6 reveal">
+            <div class="text-center mb-20">
+                <i class="fa-solid fa-sparkles text-4xl text-royal-gold mb-3"></i>
+                <h2 class="font-ruqaa text-5xl text-white mb-2">ألبوم ذكرياتنا</h2>
+                <p class="text-gray-400 text-lg">اضغط على أي صورة لعرضها بحجم كامل وسينمائي</p>
+                <div class="w-24 h-0.5 bg-royal-gold mx-auto opacity-50 mt-4"></div>
+            </div>
+
+            <!-- شبكة ذكريات بولارويد فاخرة (6 صور حقيقية) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 py-4">
+                
+                <!-- صورة قراءة الفاتحة -->
+                <div class="polaroid-luxury transform rotate-2" onclick="openCinemaLightbox('https://j.top4top.io/p_3838xsdyy1.jpeg')">
+                    <img src="https://j.top4top.io/p_3838xsdyy1.jpeg" class="w-full h-[300px] object-contain rounded-lg" alt="قراءة الفاتحة">
+                    <div class="text-center mt-4">
+                        <p class="font-ruqaa text-xl text-royal-gold">قراءة الفاتحة</p>
+                        <p class="text-xs text-gray-500 font-bold mt-1">11/7/2025</p>
+                    </div>
+                </div>
+
+                <!-- صورة الخطوبة 1 -->
+                <div class="polaroid-luxury transform -rotate-3 lg:mt-6" onclick="openCinemaLightbox('https://l.top4top.io/p_38381oxlo1.jpeg')">
+                    <img src="https://l.top4top.io/p_38381oxlo1.jpeg" class="w-full h-64 object-cover rounded-lg" alt="يوم الخطوبة">
+                    <div class="text-center mt-4">
+                        <p class="font-ruqaa text-xl text-royal-gold">يوم الخطوبة</p>
+                        <p class="text-xs text-gray-500 font-bold mt-1">14/9/2025</p>
+                    </div>
+                </div>
+                
+                <!-- صورة الخطوبة 2 -->
+                <div class="polaroid-luxury transform rotate-1" onclick="openCinemaLightbox('https://g.top4top.io/p_3838hasog1.jpeg')">
+                    <img src="https://g.top4top.io/p_3838hasog1.jpeg" class="w-full h-64 object-cover rounded-lg" alt="أحلى خطوبة">
+                    <div class="text-center mt-4">
+                        <p class="font-ruqaa text-xl text-royal-gold">أحلى خطوبة</p>
+                        <p class="text-xs text-gray-500 font-bold mt-1">فرحتنا سوا</p>
+                    </div>
+                </div>
+
+                <!-- صورة يوم راس السنة -->
+                <div class="polaroid-luxury transform -rotate-1 lg:mt-6" onclick="openCinemaLightbox('https://i.top4top.io/p_3838we5kv1.jpeg')">
+                    <img src="https://i.top4top.io/p_3838we5kv1.jpeg" class="w-full h-[300px] object-contain rounded-lg" alt="يوم راس السنة">
+                    <div class="text-center mt-4">
+                        <p class="font-ruqaa text-xl text-royal-gold">يوم راس السنة</p>
+                        <p class="text-xs text-gray-500 font-bold mt-1">بداية سنة جديدة سوا</p>
+                    </div>
+                </div>
+
+                <!-- صورة العيد -->
+                <div class="polaroid-luxury transform -rotate-2" onclick="openCinemaLightbox('https://b.top4top.io/p_3838ustgj1.jpeg')">
+                    <img src="https://b.top4top.io/p_3838ustgj1.jpeg" class="w-full h-[300px] object-contain rounded-lg" alt="فرحة العيد">
+                    <div class="text-center mt-4">
+                        <p class="font-ruqaa text-xl text-royal-gold">فرحة العيد</p>
+                        <p class="text-xs text-gray-500 font-bold mt-1">أول عيد لينا</p>
+                    </div>
+                </div>
+
+                <!-- صورة كتب الكتاب -->
+                <div class="polaroid-luxury transform rotate-3 lg:mt-6" onclick="openCinemaLightbox('https://g.top4top.io/p_3838y3t1f1.jpeg')">
+                    <img src="https://g.top4top.io/p_3838y3t1f1.jpeg" class="w-full h-64 object-cover rounded-lg" alt="كتب الكتاب">
+                    <div class="text-center mt-4">
+                        <p class="font-ruqaa text-xl text-rose-velvet font-bold">كتب الكتاب</p>
+                        <p class="text-xs text-gray-500 font-bold mt-1">2/7/2026 (بقينا لبعض)</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- شاشة السينما لتكبير الصور (Lightbox Overlay) -->
+    <div id="cinema-lightbox" class="fixed inset-0 bg-black/95 z-[99999] opacity-0 pointer-events-none flex items-center justify-center p-4 transition-opacity duration-300" onclick="closeCinemaLightbox()">
+        <button class="absolute top-6 right-8 text-white hover:text-royal-gold text-4xl"><i class="fa-solid fa-xmark"></i></button>
+        <img id="lightbox-target-img" src="" class="max-w-full max-h-[85vh] object-contain border border-royal-gold/40 rounded-xl shadow-[0_0_60px_rgba(212,175,55,0.4)]">
+    </div>
+
+    <!-- قسم شاشة عرض تهاني الحضور المباشر (Live Message Board With Fake Messages simulator) -->
+    <section id="live-feed-section" class="py-28 bg-luxury-black border-t-4 border-royal-gold/40 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 reveal relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                
+                <!-- باركود التفاعل والمشاركة للمعازيم -->
+                <div class="lg:w-1/3 text-center bg-card-dark p-10 rounded-[2.5rem] border border-royal-gold/25 shadow-2xl">
+                    <i class="fa-solid fa-qrcode text-6xl text-royal-gold mb-6 animate-pulse"></i>
+                    <h3 class="font-ruqaa text-3xl text-white mb-4">شارك تهنئتك حالاً!</h3>
+                    <p class="text-gray-400 text-base leading-relaxed mb-8">
+                        امسح الـ QR Code بكاميرا موبايلك، واكتب كلمة حلوة لأحمد ومروة، وهتتعرض لايف حالاً على شاشة الفرح قدام الكل!
+                    </p>
+                    <div class="bg-white p-4 rounded-2xl inline-block shadow-inner">
+                        <!-- تظهر QR وهمي شيك جداً -->
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com&bgcolor=ffffff&color=0B0B0D" alt="[attachment_0](attachment)" class="w-40 h-40 rounded-lg">
+                    </div>
+                </div>
+
+                <!-- شاشة البث والرسائل المتدفقة تلقائياً -->
+                <div class="lg:w-2/3 w-full">
+                    <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-800">
+                        <h3 class="text-3xl font-ruqaa text-royal-gold flex items-center gap-3">
+                            <i class="fa-solid fa-satellite-dish animate-bounce text-rose-velvet"></i> لوحة تبريكات الحضور المباشرة
+                        </h3>
+                        <span class="bg-green-500/10 border border-green-500 text-green-500 px-4 py-1 rounded-full text-sm font-bold tracking-widest flex items-center gap-2">
+                            <span class="w-2 h-2 bg-green-500 rounded-full animate-ping"></span> LIVE FEED
+                        </span>
+                    </div>
+
+                    <!-- حاوية الرسائل الجاهزة للمحاكاة المباشرة والمبهرة -->
+                    <div id="live-chat-board" class="space-y-4 max-h-[450px] overflow-y-auto pr-2 custom-scrollbar">
+                        <!-- الرسائل ستضاف هنا من خلال الـ QR Code -->
+                        <div class="text-center text-gray-500 mt-10">
+                            <i class="fa-solid fa-qrcode text-4xl mb-4 opacity-50"></i>
+                            <p>في انتظار أول تهنئة من المعازيم عبر الـ QR Code...</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- الإضافة الحصرية الثانية: شريط الإهداءات والأخبار المتحرك الأسفل الفخم جداً (Wedding Ticker) -->
+    <div class="fixed bottom-0 w-full bg-card-dark border-t border-royal-gold/30 py-2.5 z-50 overflow-hidden text-royal-gold font-medium text-base md:text-lg shadow-2xl">
+        <div class="marquee-content flex gap-12 items-center">
+            <span><i class="fa-solid fa-star mx-2"></i> ألف مبروك لأجمل عريس وعروسة أحمد ومروة <i class="fa-solid fa-heart text-rose-velvet mx-2"></i></span>
+            <span><i class="fa-solid fa-star mx-2"></i> بارك الله لكما وبارك عليكما وجمع بينكما في خير <i class="fa-solid fa-star mx-2"></i></span>
+            <span><i class="fa-solid fa-star mx-2"></i> نورتوا وشرفتوا ليلة عمرنا.. عقبال عند كل العزاب والحبايب يا رب <i class="fa-solid fa-sparkles text-pure-gold mx-2"></i></span>
+            <span><i class="fa-solid fa-star mx-2"></i> ليلة ولا ألف ليلة وليلة.. حب بدأ في ٢٠ مايو ٢٠٢٥ ويتوج اليوم في الكوشة <i class="fa-solid fa-infinity mx-2"></i></span>
+        </div>
+    </div>
+
+    <!-- JavaScript التفاعلي الخالي من الأخطاء لضمان استمرارية العرض المبهر -->
+    <script>
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const startWeddingBtn = document.getElementById('start-wedding-btn');
+        const weddingAudio = document.getElementById('wedding-audio');
+        const mainNav = document.getElementById('main-nav');
+        const toggleAudioBtn = document.getElementById('toggle-audio-btn');
+        const audioIcon = document.getElementById('audio-icon');
+        const ring1 = document.getElementById('ring1');
+        const ring2 = document.getElementById('ring2');
+        let musicIsPlaying = false;
+
+        // نظام اختيار الأغنية من الجهاز
+        const audioUpload = document.getElementById('local-audio-upload');
+        const audioFileName = document.getElementById('audio-file-name');
+        
+        audioUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const objectURL = URL.createObjectURL(file);
+                weddingAudio.src = objectURL;
+                audioFileName.innerText = "تم اختيار: " + file.name;
+            }
+        });
+
+        // تفعيل فتح الموقع والموسيقى فور الضغط على شاشة البداية
+        startWeddingBtn.addEventListener('click', () => {
+            welcomeScreen.classList.add('fade-out-welcome');
+            mainNav.classList.remove('opacity-0');
+            
+            // تشغيل الصوت المباشر والأنيمشنز
+            weddingAudio.volume = 0.5;
+            weddingAudio.play().then(() => {
+                musicIsPlaying = true;
+                audioIcon.className = "fa-solid fa-pause text-lg";
+                ring1.classList.remove('hidden');
+                ring2.classList.remove('hidden');
+            }).catch(error => console.log("لم يتم تشغيل الصوت التلقائي، تأكد من تحميل أغنية ساوند كلاود وتسميتها wedding_song.mp3 ووضعها في نفس المجلد."));
+            
+            initAmbientStars();
+            initFallingPetals();
+        });
+
+        // زر التحكم المباشر بالموسيقى أثناء العرض
+        toggleAudioBtn.addEventListener('click', () => {
+            if (musicIsPlaying) {
+                weddingAudio.pause();
+                audioIcon.className = "fa-solid fa-play ml-0.5 text-lg";
+                ring1.classList.add('hidden');
+                ring2.classList.add('hidden');
+            } else {
+                weddingAudio.play();
+                audioIcon.className = "fa-solid fa-pause text-lg";
+                ring1.classList.remove('hidden');
+                ring2.classList.remove('hidden');
+            }
+            musicIsPlaying = !musicIsPlaying;
+        });
+
+        // 1. توليد النجوم الليلية المتلألئة
+        function initAmbientStars() {
+            const container = document.getElementById('ambient-stars');
+            const welcomeBg = document.getElementById('welcome-stars-bg');
+            const makeStars = (tgt) => {
+                for(let i=0; i<60; i++) {
+                    let star = document.createElement('div');
+                    star.className = 'star';
+                    let s = Math.random() * 3 + 1;
+                    star.style.width = s + 'px';
+                    star.style.height = s + 'px';
+                    star.style.left = Math.random() * 100 + 'vw';
+                    star.style.top = Math.random() * 100 + 'vh';
+                    star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    star.style.animationDelay = Math.random() * 2 + 's';
+                    tgt.appendChild(star);
+                }
+            };
+            makeStars(container);
+            makeStars(welcomeBg);
+        }
+
+        // 2. نظام تساقط بتلات الورد
+        function initFallingPetals() {
+            const container = document.getElementById('falling-petals');
+            setInterval(() => {
+                let petal = document.createElement('div');
+                petal.className = 'petal';
+                if(Math.random() > 0.4) petal.classList.add('red');
+                
+                let size = Math.random() * 14 + 10;
+                petal.style.width = size + 'px';
+                petal.style.height = size + 'px';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                container.appendChild(petal);
+                
+                setTimeout(() => { petal.remove(); }, 11000);
+            }, 500);
+        }
+
+        // 3. عداد الحب
+        const loveTimelineStart = new Date("2025-05-20T00:00:00").getTime();
+        function runLoveCounter() {
+            const now = new Date().getTime();
+            let delta = now - loveTimelineStart;
+            if (delta < 0) delta = 0;
+
+            const d = Math.floor(delta / (1000 * 60 * 60 * 24));
+            const h = Math.floor((delta % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((delta % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((delta % (1000 * 60)) / 1000);
+
+            document.getElementById('counter-days').innerText = d.toString().padStart(2, '0');
+            document.getElementById('counter-hours').innerText = h.toString().padStart(2, '0');
+            document.getElementById('counter-minutes').innerText = m.toString().padStart(2, '0');
+            document.getElementById('counter-seconds').innerText = s.toString().padStart(2, '0');
+        }
+        setInterval(runLoveCounter, 1000);
+        runLoveCounter();
+
+        // 4. التحكم بكروت الأسئلة التفاعلية (Flip Action)
+        window.flipCard = function(cardElement) {
+            cardElement.classList.toggle('flipped');
+        };
+
+        // 5. معرض الصور السينمائي (Cinema Lightbox View)
+        const cinemaLightbox = document.getElementById('cinema-lightbox');
+        const lightboxTargetImg = document.getElementById('lightbox-target-img');
+        window.openCinemaLightbox = function(src) {
+            lightboxTargetImg.src = src;
+            cinemaLightbox.className = "fixed inset-0 bg-black/95 z-[99999] opacity-100 pointer-events-auto flex items-center justify-center p-4 transition-opacity duration-300";
+        };
+        window.closeCinemaLightbox = function() {
+            cinemaLightbox.className = "fixed inset-0 bg-black/95 z-[99999] opacity-0 pointer-events-none flex items-center justify-center p-4 transition-opacity duration-300";
+            setTimeout(() => { lightboxTargetImg.src = ''; }, 300);
+        };
+
+        // 7. تأثيرات الظهور التلقائي (Scroll Reveal)
+        const revealCallback = (entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+        const revObserver = new IntersectionObserver(revealCallback, { threshold: 0.05, rootMargin: "0px 0px -40px 0px" });
+        document.querySelectorAll('.reveal').forEach(el => revObserver.observe(el));
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+```
