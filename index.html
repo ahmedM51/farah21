@@ -144,22 +144,14 @@
                 <i class="fa-solid fa-heart-twotone text-xl animate-bounce"></i>
             </button>
             
-            <!-- زر اختيار الأغنية من الجهاز -->
-            <div class="mt-8">
-                <label for="local-audio-upload" class="cursor-pointer inline-flex items-center gap-2 text-royal-gold border border-royal-gold/50 px-6 py-2 rounded-full hover:bg-royal-gold hover:text-luxury-black transition text-sm font-tajawal">
-                    <i class="fa-solid fa-upload"></i> اختيار أغنية من الجهاز
-                </label>
-                <input type="file" id="local-audio-upload" accept="audio/*" class="hidden">
-                <p id="audio-file-name" class="text-gray-400 text-xs mt-2 font-tajawal"></p>
-            </div>
+            
         </div>
     </div>
 
     <!-- مشغل الصوت الخفي (الأغنية الجديدة) -->
     <!-- تنبيه مهم: روابط ساوند كلاود لا تعمل مباشرة في الكود، يرجى تحميل الأغنية بصيغة mp3 وتسميتها wedding_song.mp3 ووضعها في نفس المجلد -->
     <audio id="wedding-audio" loop preload="auto">
-        <source src="mp3/Albumaty.Com_wail_gsar_hlm_hyati_-_mn_fylm_twam_hyaty.mp3" type="audio/mpeg">
-        <source src="wedding_song.mp3" type="audio/mpeg">
+        <source src="https://xrewbuwxmjttdjcfaozo.supabase.co/storage/v1/object/public/music/Albumaty.Com_wail_gsar_hlm_hyati_-_mn_fylm_twam_hyaty.mp3" type="audio/mpeg">
     </audio>
 
     <!-- حاويات التأثيرات البصرية المستمرة -->
@@ -581,18 +573,7 @@
         const ring2 = document.getElementById('ring2');
         let musicIsPlaying = false;
 
-        // نظام اختيار الأغنية من الجهاز
-        const audioUpload = document.getElementById('local-audio-upload');
-        const audioFileName = document.getElementById('audio-file-name');
         
-        audioUpload.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if(file) {
-                const objectURL = URL.createObjectURL(file);
-                weddingAudio.src = objectURL;
-                audioFileName.innerText = "تم اختيار: " + file.name;
-            }
-        });
 
         // تفعيل فتح الموقع والموسيقى فور الضغط على شاشة البداية
         startWeddingBtn.addEventListener('click', () => {
