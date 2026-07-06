@@ -1,4 +1,4 @@
-```html
+ 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -15,6 +15,9 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -155,8 +158,8 @@
     <!-- مشغل الصوت الخفي (الأغنية الجديدة) -->
     <!-- تنبيه مهم: روابط ساوند كلاود لا تعمل مباشرة في الكود، يرجى تحميل الأغنية بصيغة mp3 وتسميتها wedding_song.mp3 ووضعها في نفس المجلد -->
     <audio id="wedding-audio" loop>
+        <source src="mp3/Albumaty.Com_wail_gsar_hlm_hyati_-_mn_fylm_twam_hyaty.mp3" type="audio/mpeg">
         <source src="wedding_song.mp3" type="audio/mpeg">
-        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
     </audio>
 
     <!-- حاويات التأثيرات البصرية المستمرة -->
@@ -232,6 +235,22 @@
             </div>
         </div>
     </section>
+
+    <!-- نافذة إرسال التهنئة -->
+    <div id="submit-modal" class="fixed inset-0 bg-black/70 z-[99990] opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-card-dark w-full max-w-md rounded-2xl border border-royal-gold/20 p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-ruqaa text-royal-gold">أرسل تهنئتك</h3>
+                <button id="close-submit-modal" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <form id="submit-form" class="space-y-4">
+                <input type="text" id="guest-name" class="w-full bg-black/30 border border-gray-700 rounded-xl px-4 py-3 text-white" placeholder="اسمك (اختياري)">
+                <textarea id="guest-message" required class="w-full bg-black/30 border border-gray-700 rounded-xl px-4 py-3 text-white h-28" placeholder="اكتب تهنئتك الجميلة..." maxlength="280"></textarea>
+                <button type="submit" class="w-full bg-royal-gold text-luxury-black font-bold rounded-xl px-4 py-3 hover:opacity-90">إرسال الآن</button>
+                <p id="submit-status" class="text-sm text-gray-400 mt-2"></p>
+            </form>
+        </div>
+    </div>
 
     <!-- قسم حكايتنا (Our Story) -->
     <section id="story-section" class="py-28 relative border-t border-royal-gold/10 bg-gradient-to-b from-luxury-black to-card-dark/40">
@@ -507,9 +526,11 @@
                         امسح الـ QR Code بكاميرا موبايلك، واكتب كلمة حلوة لأحمد ومروة، وهتتعرض لايف حالاً على شاشة الفرح قدام الكل!
                     </p>
                     <div class="bg-white p-4 rounded-2xl inline-block shadow-inner">
-                        <!-- تظهر QR وهمي شيك جداً -->
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://github.com&bgcolor=ffffff&color=0B0B0D" alt="[attachment_0](attachment)" class="w-40 h-40 rounded-lg">
+                        <img id="qr-img" src="" alt="QR" class="w-40 h-40 rounded-lg">
                     </div>
+                    <button id="open-submit-modal" class="mt-4 inline-flex items-center gap-2 text-royal-gold border border-royal-gold/50 px-4 py-2 rounded-full hover:bg-royal-gold hover:text-luxury-black transition text-sm font-tajawal">
+                        <i class="fa-solid fa-pen"></i> اكتب تهنئتك الآن
+                    </button>
                 </div>
 
                 <!-- شاشة البث والرسائل المتدفقة تلقائياً -->
@@ -694,6 +715,35 @@
         };
         const revObserver = new IntersectionObserver(revealCallback, { threshold: 0.05, rootMargin: "0px 0px -40px 0px" });
         document.querySelectorAll('.reveal').forEach(el => revObserver.observe(el));
+        const SUPABASE_URL = 'https://xrewbuwxmjttdjcfaozo.supabase.co';
+        const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhyZXdidXd4bWp0dGRqY2Zhb3pvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMyODc0MjAsImV4cCI6MjA5ODg2MzQyMH0.yuMf1l9gACR_d48RVoLNaIF3hI1ssAsV7QUTsXO_7TE';
+        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+        (function(){
+            const el = document.getElementById('qr-img');
+            if(!el) return;
+            const origin = window.location.origin;
+            const path = window.location.pathname;
+            const base = (origin && origin.startsWith('http')) ? (origin + path) : 'https://example.com/wedding';
+            const link = base + '#submit';
+            el.src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(link) + '&bgcolor=ffffff&color=0B0B0D';
+        })();
+        const submitModal = document.getElementById('submit-modal');
+        const openSubmitBtn = document.getElementById('open-submit-modal');
+        const closeSubmitBtn = document.getElementById('close-submit-modal');
+        const submitForm = document.getElementById('submit-form');
+        const statusEl = document.getElementById('submit-status');
+        function showSubmitModal(){ submitModal.className = 'fixed inset-0 bg-black/70 z-[99990] opacity-100 pointer-events-auto transition-opacity duration-300 flex items-center justify-center p-4'; }
+        function hideSubmitModal(){ submitModal.className = 'fixed inset-0 bg-black/70 z-[99990] opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4'; if(statusEl) statusEl.textContent = ''; if(window.location.hash === '#submit') window.location.hash = ''; }
+        if(openSubmitBtn) openSubmitBtn.addEventListener('click', showSubmitModal);
+        if(closeSubmitBtn) closeSubmitBtn.addEventListener('click', hideSubmitModal);
+        window.addEventListener('load', () => { if(window.location.hash === '#submit') showSubmitModal(); });
+        if(submitForm){ submitForm.addEventListener('submit', async (e) => { e.preventDefault(); const name = (document.getElementById('guest-name').value || '').trim(); const message = (document.getElementById('guest-message').value || '').trim(); if(!message){ statusEl.textContent = 'الرجاء كتابة التهنئة.'; return; } statusEl.textContent = 'جارٍ الإرسال...'; const { error } = await sb.from('messages').insert([{ name: name || 'ضيف كريم', message }]); if(error){ statusEl.textContent = 'تعذر الإرسال: ' + (error.message || 'خطأ غير متوقع'); } else { statusEl.textContent = 'وصلت تهنئتك! شكراً لك ❤️'; submitForm.reset(); setTimeout(hideSubmitModal, 1200); } }); }
+        const board = document.getElementById('live-chat-board');
+        function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#039;'); }
+        function appendMessage(row){ if(!board) return; if(board.children.length && board.children[0] && board.children[0].classList.contains('text-center')){ board.innerHTML=''; } const name=(row.name||'ضيف كريم').toString(); const msg=(row.message||'').toString(); const time=row.created_at?new Date(row.created_at):new Date(); const timeStr=time.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); const wrap=document.createElement('div'); wrap.className='bg-card-dark border border-royal-gold/10 rounded-2xl p-4 live-msg-enter'; wrap.innerHTML=`<div class=\"flex items-center gap-3 mb-2\"><div class=\"w-9 h-9 rounded-full bg-royal-gold/20 flex items-center justify-center text-royal-gold font-bold\">${escapeHtml(name.charAt(0).toUpperCase())}</div><div class=\"text-white font-semibold\">${escapeHtml(name)}</div><div class=\"text-xs text-gray-500 mr-auto\">${escapeHtml(timeStr)}</div></div><div class=\"text-gray-200 leading-relaxed\">${escapeHtml(msg)}</div>`; board.appendChild(wrap); board.scrollTop=board.scrollHeight; }
+        async function loadMessages(){ try{ const { data, error } = await sb.from('messages').select('*').order('created_at', { ascending: true }).limit(50); if(!error){ (data||[]).forEach(appendMessage); } }catch(_){} }
+        loadMessages();
+        try{ const channel = sb.channel('realtime-messages'); channel.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, (payload) => { appendMessage(payload.new); }).subscribe(); }catch(_){ }
     </script>
 </body>
 </html>
@@ -703,4 +753,4 @@
 
 
 
-```
+ 
