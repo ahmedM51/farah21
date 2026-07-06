@@ -247,6 +247,7 @@
                 <input type="text" id="guest-name" class="w-full bg-black/30 border border-gray-700 rounded-xl px-4 py-3 text-white" placeholder="اسمك (اختياري)">
                 <textarea id="guest-message" required class="w-full bg-black/30 border border-gray-700 rounded-xl px-4 py-3 text-white h-28" placeholder="اكتب تهنئتك الجميلة..." maxlength="280"></textarea>
                 <button type="submit" class="w-full bg-royal-gold text-luxury-black font-bold rounded-xl px-4 py-3 hover:opacity-90">إرسال الآن</button>
+                <button type="button" id="modal-toggle-audio" class="w-full border border-royal-gold/50 text-royal-gold rounded-xl px-4 py-3 hover:bg-royal-gold hover:text-luxury-black transition">تشغيل/إيقاف الموسيقى</button>
                 <p id="submit-status" class="text-sm text-gray-400 mt-2"></p>
             </form>
         </div>
@@ -627,6 +628,13 @@
             }
             musicIsPlaying = !musicIsPlaying;
         });
+
+        const modalToggleAudio = document.getElementById('modal-toggle-audio');
+        if(modalToggleAudio){
+            modalToggleAudio.addEventListener('click', () => {
+                toggleAudioBtn.click();
+            });
+        }
 
         // 1. توليد النجوم الليلية المتلألئة
         function initAmbientStars() {
