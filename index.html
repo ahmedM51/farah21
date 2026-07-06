@@ -105,14 +105,14 @@
             background: linear-gradient(to bottom, transparent, #D4AF37, transparent); transform: translateX(-50%);
         }
         .timeline-item { position: relative; width: 50%; padding-bottom: 3rem; }
-        .timeline-item:nth-child(odd) { left: 0; padding-right: 3rem; text-align: left; }
-        .timeline-item:nth-child(even) { left: 50%; padding-left: 3rem; text-align: right; }
+        .timeline-item:nth-child(odd) { left: 50%; padding-left: 3rem; text-align: right; }
+        .timeline-item:nth-child(even) { left: 0; padding-right: 3rem; text-align: left; }
         .timeline-dot {
             position: absolute; top: 0; width: 20px; height: 20px; background: #0B0B0D;
             border: 4px solid #D4AF37; border-radius: 50%; box-shadow: 0 0 15px rgba(212,175,55,0.8); z-index: 10;
         }
-        .timeline-item:nth-child(odd) .timeline-dot { right: -10px; }
-        .timeline-item:nth-child(even) .timeline-dot { left: -10px; }
+        .timeline-item:nth-child(odd) .timeline-dot { left: -10px; }
+        .timeline-item:nth-child(even) .timeline-dot { right: -10px; }
 
         @media (max-width: 768px) {
             .timeline-container::before { left: 30px; }
@@ -157,7 +157,7 @@
 
     <!-- مشغل الصوت الخفي (الأغنية الجديدة) -->
     <!-- تنبيه مهم: روابط ساوند كلاود لا تعمل مباشرة في الكود، يرجى تحميل الأغنية بصيغة mp3 وتسميتها wedding_song.mp3 ووضعها في نفس المجلد -->
-    <audio id="wedding-audio" loop>
+    <audio id="wedding-audio" loop preload="auto">
         <source src="mp3/Albumaty.Com_wail_gsar_hlm_hyati_-_mn_fylm_twam_hyaty.mp3" type="audio/mpeg">
         <source src="wedding_song.mp3" type="audio/mpeg">
     </audio>
@@ -599,13 +599,14 @@
             mainNav.classList.remove('opacity-0');
             
             // تشغيل الصوت المباشر والأنيمشنز
+            try { weddingAudio.load(); } catch(_e) {}
             weddingAudio.volume = 0.5;
             weddingAudio.play().then(() => {
                 musicIsPlaying = true;
                 audioIcon.className = "fa-solid fa-pause text-lg";
                 ring1.classList.remove('hidden');
                 ring2.classList.remove('hidden');
-            }).catch(error => console.log("لم يتم تشغيل الصوت التلقائي، تأكد من تحميل أغنية ساوند كلاود وتسميتها wedding_song.mp3 ووضعها في نفس المجلد."));
+            }).catch(error => console.log("تعذر تشغيل الصوت تلقائياً. اضغط زر التشغيل لتفعيل الموسيقى."));
             
             initAmbientStars();
             initFallingPetals();
@@ -737,7 +738,7 @@
         if(openSubmitBtn) openSubmitBtn.addEventListener('click', showSubmitModal);
         if(closeSubmitBtn) closeSubmitBtn.addEventListener('click', hideSubmitModal);
         window.addEventListener('load', () => { if(window.location.hash === '#submit') showSubmitModal(); });
-        if(submitForm){ submitForm.addEventListener('submit', async (e) => { e.preventDefault(); const name = (document.getElementById('guest-name').value || '').trim(); const message = (document.getElementById('guest-message').value || '').trim(); if(!message){ statusEl.textContent = 'الرجاء كتابة التهنئة.'; return; } statusEl.textContent = 'جارٍ الإرسال...'; const { error } = await sb.from('messages').insert([{ name: name || 'ضيف كريم', message }]); if(error){ statusEl.textContent = 'تعذر الإرسال: ' + (error.message || 'خطأ غير متوقع'); } else { statusEl.textContent = 'وصلت تهنئتك! شكراً لك ❤️'; submitForm.reset(); setTimeout(hideSubmitModal, 1200); } }); }
+        if(submitForm){ submitForm.addEventListener('submit', async (e) => { e.preventDefault(); const name = (document.getElementById('guest-name').value || '').trim(); const message = (document.getElementById('guest-message').value || '').trim(); if(!message){ statusEl.textContent = 'الرجاء كتابة التهنئة.'; return; } statusEl.textContent = 'جارٍ الإرسال...'; const { data, error } = await sb.from('messages').insert([{ name: name || 'ضيف كريم', message }]).select().single(); if(error){ statusEl.textContent = 'تعذر الإرسال: ' + (error.message || 'خطأ غير متوقع'); } else { appendMessage(data); statusEl.textContent = 'وصلت تهنئتك! شكراً لك ❤️'; submitForm.reset(); setTimeout(hideSubmitModal, 1200); } }); }
         const board = document.getElementById('live-chat-board');
         function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#039;'); }
         function appendMessage(row){ if(!board) return; if(board.children.length && board.children[0] && board.children[0].classList.contains('text-center')){ board.innerHTML=''; } const name=(row.name||'ضيف كريم').toString(); const msg=(row.message||'').toString(); const time=row.created_at?new Date(row.created_at):new Date(); const timeStr=time.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); const wrap=document.createElement('div'); wrap.className='bg-card-dark border border-royal-gold/10 rounded-2xl p-4 live-msg-enter'; wrap.innerHTML=`<div class=\"flex items-center gap-3 mb-2\"><div class=\"w-9 h-9 rounded-full bg-royal-gold/20 flex items-center justify-center text-royal-gold font-bold\">${escapeHtml(name.charAt(0).toUpperCase())}</div><div class=\"text-white font-semibold\">${escapeHtml(name)}</div><div class=\"text-xs text-gray-500 mr-auto\">${escapeHtml(timeStr)}</div></div><div class=\"text-gray-200 leading-relaxed\">${escapeHtml(msg)}</div>`; board.appendChild(wrap); board.scrollTop=board.scrollHeight; }
